@@ -365,6 +365,66 @@ figure { margin: 0; }
 .sign-mock li { margin-bottom: .45rem; }
 .sign-mock .sos { margin-top: 1.2rem; font-weight: 800; color: var(--coral-deep); font-size: 1.1rem; }
 
+/* Founder profile (about page) */
+.founder { display: grid; grid-template-columns: .8fr 1.4fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+@media (max-width: 880px) { .founder { grid-template-columns: 1fr; } }
+.founder-card {
+  background: linear-gradient(160deg, var(--sun-soft), var(--aqua-soft));
+  border-radius: 28px; padding: 2.4rem 2rem; text-align: center; box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.founder-card::after {
+  content: ""; position: absolute; width: 160px; height: 160px; border-radius: 50%;
+  background: var(--coral); opacity: .12; right: -50px; bottom: -50px;
+}
+.founder-avatar {
+  width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1.2rem;
+  display: grid; place-items: center; font-family: var(--font-head); font-size: 3rem; font-weight: 700;
+  color: #fff; background: linear-gradient(135deg, var(--aqua-deep), var(--aqua));
+  border: 5px solid #fff; box-shadow: 0 10px 24px rgba(0,127,128,.3);
+}
+.founder-card h3 { font-size: 2rem; margin-bottom: .2rem; }
+.founder-role { color: var(--coral-deep); font-weight: 600; font-size: .9rem; margin-bottom: 1.4rem; }
+.founder-facts { list-style: none; margin: 0; padding: 0; text-align: left; position: relative; z-index: 1; }
+.founder-facts li {
+  display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; margin-bottom: .5rem;
+  background: rgba(255,255,255,.75); border-radius: var(--radius-sm); font-weight: 600; font-size: .92rem;
+}
+.founder-facts span { color: var(--muted); font-weight: 500; }
+
+/* Big statistics band (home page) */
+.stat-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+@media (max-width: 980px) { .stat-band { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .stat-band { grid-template-columns: 1fr; } }
+.big-stat { padding: 1.6rem; border-radius: var(--radius); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.big-stat strong { display: block; font-family: var(--font-head); font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; color: var(--sun); margin-bottom: .6rem; }
+.big-stat p { margin: 0; font-size: .95rem; color: #dcebee; }
+.sources { margin-top: 2rem; font-size: .78rem; color: #b9d6da; }
+.sources a { color: #fff; }
+
+/* Junction map (pilot page) */
+.map-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; align-items: stretch; }
+@media (max-width: 880px) { .map-wrap { grid-template-columns: 1fr; } }
+#junction-map { min-height: 460px; border-radius: var(--radius); box-shadow: var(--shadow-lg); z-index: 0; }
+.junction-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; align-content: start; }
+.junction-list button {
+  width: 100%; display: flex; align-items: center; gap: .8rem; text-align: left; cursor: pointer;
+  font: inherit; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: .75rem 1rem; box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+}
+.junction-list button:hover, .junction-list button.active { transform: translateX(4px); border-color: var(--aqua); }
+.junction-list .num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--coral); color: #fff; font-size: .8rem; font-weight: 700;
+}
+.junction-list small { display: block; font-weight: 500; color: var(--muted); font-size: .8rem; }
+.map-pin {
+  width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: var(--coral); border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  display: grid; place-items: center;
+}
+.map-pin b { transform: rotate(45deg); color: #fff; font: 700 12px var(--font-body); }
+
 /* Contact box */
 .contact-box {
   background: linear-gradient(135deg, var(--aqua-deep), #0a5a5c); color: #e6fbfa;
