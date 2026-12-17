@@ -35,7 +35,7 @@ if (demo) {
     },
     {
       title: "Wait your turn nearby",
-      text: "Stand in the marked waiting area. Water (Rs 2) and ORS (Rs 5) are available while you wait. Anyone who feels unwell is seated straight away.",
+      text: "Stand in the marked waiting area. Water (₹2) and ORS (₹5) are available while you wait. Anyone who feels unwell is seated straight away.",
       queue: "Now serving: No. 06",
     },
     {
