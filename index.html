@@ -8,8 +8,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f3c42"/><circle cx="27" cy="12.5" r="5.5" fill="#e2702b"/><path d="M6 24 L20 15 L34 24 Z" fill="#3aa3a8"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fbf8f3"/><rect x="28" y="24" width="2.5" height="9" fill="#fbf8f3"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007f80"/><circle cx="27" cy="12.5" r="5.5" fill="#ffc93c"/><path d="M6 24 L20 15 L34 24 Z" fill="#ff6b5b"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fff"/><rect x="28" y="24" width="2.5" height="9" fill="#fff"/></svg>
         <span class="brand-text">Cool-Down Stalls<small>Surat Heat Relief</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -35,60 +36,59 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Hero: photo background + live weather card -->
+    <section class="photo-hero hero" style="--img:url('https://images.unsplash.com/photo-1780504863148-2ee2895c3cb5?auto=format&fit=crop&w=2000&q=75')">
       <div class="container hero-grid">
-        <div>
+        <div class="reveal from-left">
           <p class="eyebrow">A Community Leadership Project · Surat</p>
           <h1>Shade, water and care <em>at the junction</em></h1>
-          <p class="lead">Surat summers are getting hotter. For 10 days, our supervised stall at a busy junction will offer free shade, safe drinking water and ORS to anyone who needs to cool down: delivery riders, street vendors, commuters and families.</p>
+          <p class="lead">Surat summers are getting hotter. For 10 days, our supervised stall at a busy junction will offer free shade, safe drinking water and ORS to anyone who needs to cool down.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="how-it-works.html">See how it works</a>
-            <a class="btn btn-ghost" href="pilot.html">About the pilot</a>
+            <a class="btn btn-light" href="pilot.html">About the pilot</a>
           </div>
           <div class="pilot-strip">
-            <div><strong>10 days</strong>Supervised pilot</div>
-            <div><strong>Free</strong>Shade turns</div>
-            <div><strong>Rs 2</strong>Safe water per cup</div>
+            <div><strong data-count="10">10</strong>Day pilot</div>
+            <div><strong data-count="2" data-prefix="Rs ">Rs 2</strong>Water per cup</div>
+            <div><strong data-count="5" data-prefix="Rs ">Rs 5</strong>ORS sachet</div>
           </div>
         </div>
-        <div class="hero-art">
-          <img src="images/hero.svg" alt="Illustration of the cool-down stall: a teal canopy giving shade at a busy junction, people resting on a bench, a water pot and ORS on the counter, and a heat-safety sign." width="800" height="620">
-        </div>
+        <div class="weather reveal from-right d2" data-weather aria-live="polite"></div>
       </div>
+      <span class="photo-credit">Photo: Anurag Jamwal / Unsplash</span>
     </section>
 
     <!-- What we offer -->
-    <section class="section-alt">
+    <section>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head center reveal">
           <p class="eyebrow">What the stall offers</p>
           <h2>Four simple ways to <em>beat the heat</em></h2>
-          <p class="lead">Everything is kept simple, affordable and fair, so anyone passing by can stop, cool down and carry on safely.</p>
+          <p class="lead">Simple, affordable and fair, so anyone passing by can stop, cool down and carry on safely.</p>
         </div>
         <div class="grid grid-4">
-          <article class="card">
+          <article class="card t-aqua reveal d1">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 0 4 0"/></svg></div>
             <h3>Free shade</h3>
-            <p>Rest under our canopy for about 10 minutes. Numbered tokens keep turns fair for everyone.</p>
+            <p>Rest under our canopy for about 10 minutes. Numbered tokens keep turns fair.</p>
             <span class="price free">Free</span>
           </article>
-          <article class="card">
+          <article class="card t-aqua reveal d2">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div>
             <h3>Safe water</h3>
-            <p>Clean, cool drinking water served in a fresh cup, so you can rehydrate without worry.</p>
+            <p>Clean, cool drinking water in a fresh cup, so you can rehydrate without worry.</p>
             <span class="price">Rs 2 per cup</span>
           </article>
-          <article class="card">
-            <div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h12"/><path d="M12 11v6M9 14h6"/></svg></div>
+          <article class="card t-coral reveal d3">
+            <div class="icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h12"/><path d="M12 11v6M9 14h6"/></svg></div>
             <h3>ORS sachets</h3>
-            <p>Sealed oral rehydration salts that replace the salts and fluids your body loses in the heat.</p>
+            <p>Sealed oral rehydration salts that replace the salts and fluids lost in the heat.</p>
             <span class="price">Rs 5 each</span>
           </article>
-          <article class="card">
+          <article class="card t-sun reveal d4">
             <div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M12 15v6M8 21h8"/><path d="M8 7h8M8 11h5"/></svg></div>
             <h3>Heat-safety sign</h3>
-            <p>Clear tips on staying safe in the heat, displayed in Gujarati, Hindi and English.</p>
+            <p>Clear tips on staying safe in the heat, in Gujarati, Hindi and English.</p>
             <span class="price free">Free to read</span>
           </article>
         </div>
@@ -96,37 +96,68 @@
     </section>
 
     <!-- Why it matters -->
-    <section>
+    <section class="section-alt">
       <div class="container split">
-        <div>
-          <p class="eyebrow">Why it matters</p>
+        <figure class="framed reveal from-left">
+          <img src="https://images.unsplash.com/photo-1769802447402-658635d4ebec?auto=format&fit=crop&w=1100&q=75" alt="A man drinking water from a bottle beside a cycle rickshaw on a hot day" loading="lazy">
+          <figcaption>Representative photo · Vaibhav Gupta / Unsplash</figcaption>
+        </figure>
+        <div class="reveal from-right">
+          <p class="eyebrow coral">Why it matters</p>
           <h2>Heat is a quiet danger <em>on busy streets</em></h2>
-          <p>Many people in Surat spend long hours outdoors in the summer with nowhere to rest: delivery riders, auto drivers, vendors, labourers and pedestrians waiting at signals. Without shade and water, heat exhaustion can turn into heat stroke, which is a medical emergency.</p>
-          <p>A small, well-run stall can make a real difference: a few minutes of shade, a cup of water and an ORS sachet at the right time.</p>
-          <a class="btn btn-ghost" href="safety.html">Learn the warning signs</a>
-        </div>
-        <div class="card">
-          <h3>Our promises</h3>
+          <p>Delivery riders, auto drivers, vendors, labourers and pedestrians spend long summer hours outdoors in Surat with nowhere to rest. Without shade and water, heat exhaustion can turn into heat stroke, which is a medical emergency.</p>
           <ul class="ticks">
             <li><strong>Fair:</strong> numbered tokens, first come first served.</li>
-            <li><strong>Safe:</strong> supervised by trained volunteers at all times.</li>
-            <li><strong>Approved:</strong> run with permission from the SMC ward office and traffic police.</li>
-            <li><strong>Private:</strong> we count visits anonymously, with no names or phone numbers.</li>
-            <li><strong>Affordable:</strong> shade is free; water and ORS are priced only to cover costs.</li>
+            <li><strong>Safe:</strong> supervised by trained volunteers.</li>
+            <li><strong>Approved:</strong> with permission from the SMC ward office and traffic police.</li>
+            <li><strong>Private:</strong> visits are counted anonymously.</li>
           </ul>
+          <div class="btn-row"><a class="btn btn-aqua" href="safety.html">Learn the warning signs</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo mosaic -->
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow sun">Life at the junction</p>
+          <h2>Who we're <em>doing this for</em></h2>
+          <p class="lead">The people who keep Surat moving through the hottest months of the year.</p>
+        </div>
+        <div class="mosaic">
+          <figure class="reveal zoom">
+            <img src="https://images.unsplash.com/photo-1780504863174-fd71eeb9c6e3?auto=format&fit=crop&w=1000&q=75" alt="A man pulling a cycle rickshaw through a busy market street" loading="lazy">
+            <figcaption>Rickshaw pullers work through the afternoon heat</figcaption>
+          </figure>
+          <figure class="reveal zoom d1">
+            <img src="https://images.unsplash.com/photo-1785129775576-0486e5c3b2f4?auto=format&fit=crop&w=700&q=75" alt="A man selling water from clay pots on a street cart" loading="lazy">
+            <figcaption>Cool water from clay pots</figcaption>
+          </figure>
+          <figure class="reveal zoom d2">
+            <img src="https://images.unsplash.com/photo-1774682743331-e2b01a61e2b9?auto=format&fit=crop&w=700&q=75" alt="Two men resting under a large umbrella" loading="lazy">
+            <figcaption>A few minutes of shade</figcaption>
+          </figure>
+          <figure class="reveal zoom d3">
+            <img src="https://images.unsplash.com/photo-1697410154169-b2bbf83758e6?auto=format&fit=crop&w=700&q=75" alt="Traditional clay water pots (matkas)" loading="lazy">
+            <figcaption>Matkas keep water naturally cool</figcaption>
+          </figure>
+          <figure class="reveal zoom d4">
+            <img src="https://images.unsplash.com/photo-1667822931337-337a13788403?auto=format&fit=crop&w=700&q=75" alt="A hazy, hot street in Surat with a motorcyclist" loading="lazy">
+            <figcaption>Hazy summer afternoons in Surat</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section class="section-dark cta-band">
-      <div class="container">
-        <p class="eyebrow">Get involved</p>
-        <h2>Help us keep Surat cool this summer</h2>
-        <p class="lead" style="margin-inline:auto;color:#c9dcdb">Volunteer at the stall, share the heat-safety tips, or tell us about a junction that needs shade.</p>
+    <section class="section-aqua cta-band">
+      <div class="container reveal">
+        <h2>Help us keep Surat <em>cool</em> this summer</h2>
+        <p class="lead" style="margin-inline:auto;color:#d3f3f2">Volunteer at the stall, share the heat-safety tips, or tell us about a junction that needs shade.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="about.html#contact">Contact the team</a>
-          <a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="impact.html">See our impact</a>
+          <a class="btn btn-primary" href="#" data-mail="kikukiadr|gmail.com">Write to us</a>
+          <a class="btn btn-light" href="impact.html">See our impact</a>
         </div>
       </div>
     </section>
@@ -154,7 +185,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Surat Heat Relief Initiative</span>
+        <span>© <span data-year></span> Surat Heat Relief Initiative · Representative photos from <a href="about.html#credits">Unsplash</a></span>
         <span>Run with permission from the SMC ward office and traffic police.</span>
       </div>
     </div>

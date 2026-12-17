@@ -8,8 +8,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f3c42"/><circle cx="27" cy="12.5" r="5.5" fill="#e2702b"/><path d="M6 24 L20 15 L34 24 Z" fill="#3aa3a8"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fbf8f3"/><rect x="28" y="24" width="2.5" height="9" fill="#fbf8f3"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007f80"/><circle cx="27" cy="12.5" r="5.5" fill="#ffc93c"/><path d="M6 24 L20 15 L34 24 Z" fill="#ff6b5b"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fff"/><rect x="28" y="24" width="2.5" height="9" fill="#fff"/></svg>
         <span class="brand-text">Cool-Down Stalls<small>Surat Heat Relief</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -35,24 +36,22 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
+    <section class="photo-hero page-hero" style="--img:url('https://images.unsplash.com/photo-1667413440269-e92b91e663bd?auto=format&fit=crop&w=2000&q=75')">
+      <div class="container reveal">
         <p class="eyebrow">About &amp; contact</p>
         <h1>A small project <em>with a big heart</em></h1>
         <p class="lead">Surat Summer Cool-Down Stalls is a Community Leadership Project (CLP): a student-led effort to make one busy junction a little safer during the hottest days of the year.</p>
       </div>
+      <span class="photo-credit">Photo: Anantha Krishnan / Unsplash</span>
     </section>
 
     <section>
       <div class="container split">
-        <div>
-          <p class="eyebrow">Our story</p>
+        <div class="reveal from-left">
+          <p class="eyebrow coral">Our story</p>
           <h2>Why we <em>started</em></h2>
           <p>Every summer we see people at Surat's junctions standing in the full sun: riders waiting at signals, vendors at their carts and workers on long shifts. Most have nowhere to sit and nothing safe to drink nearby.</p>
           <p>We wanted to do something practical: a fair, safe, well-run place to cool down for a few minutes. This 10-day pilot is our first step.</p>
-        </div>
-        <div class="card">
-          <h3>Our values</h3>
           <ul class="ticks">
             <li><strong>Dignity:</strong> everyone is welcome and treated with respect.</li>
             <li><strong>Fairness:</strong> tokens, not favours.</li>
@@ -60,44 +59,66 @@
             <li><strong>Honesty:</strong> real numbers, shared openly.</li>
           </ul>
         </div>
+        <figure class="framed reveal from-right">
+          <img src="https://images.unsplash.com/photo-1712142440996-19913aae3092?auto=format&fit=crop&w=1100&q=75" alt="A busy street in Surat with cars and people beside the road" loading="lazy">
+          <figcaption>Surat · Praveen Jangid / Unsplash</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section-alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow">The team</p>
           <h2>The people <em>behind the stall</em></h2>
         </div>
         <div class="grid grid-3">
-          <div class="card"><div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><h3>[Project lead]</h3><p>Plans the pilot, coordinates with the ward office and traffic police, and leads the team.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>[Adult supervisor]</h3><p>Is on site whenever the stall is open, and is responsible for safety and emergencies.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Volunteers</h3><p>Run the tokens, serve water and ORS, keep the tally sheet and look out for anyone unwell.</p></div>
+          <div class="card t-coral reveal d1"><div class="icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><h3>[Project lead]</h3><p>Plans the pilot, coordinates with the ward office and traffic police, and leads the team.</p></div>
+          <div class="card t-aqua reveal d2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>[Adult supervisor]</h3><p>Is on site whenever the stall is open, and is responsible for safety and emergencies.</p></div>
+          <div class="card t-sun reveal d3"><div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Volunteers</h3><p>Run the tokens, serve water and ORS, keep the tally sheet and look out for anyone unwell.</p></div>
         </div>
       </div>
     </section>
 
     <section id="contact">
       <div class="container split">
-        <div>
-          <p class="eyebrow">Get in touch</p>
+        <div class="reveal from-left">
+          <p class="eyebrow sun">Get in touch</p>
           <h2>Volunteer, partner <em>or just say hello</em></h2>
           <p>We'd love to hear from you if you'd like to volunteer for a shift, donate cups or ORS, suggest a junction that needs shade, or share the project.</p>
-        </div>
-        <div class="grid" style="gap:1rem">
-          <div class="card">
-            <h3>Email</h3>
-            <p><a href="mailto:[your-email@example.com]">[your-email@example.com]</a></p>
-          </div>
-          <div class="card">
+          <div class="card t-sun" style="margin-top:1.5rem">
             <h3>Find the stall</h3>
             <p>[Junction name and landmark], Surat<br>[Dates and opening hours]</p>
           </div>
-          <div class="card">
-            <h3>Emergency</h3>
-            <p>For a medical emergency, don't email us: call <a href="tel:108"><strong>108</strong></a>.</p>
-          </div>
         </div>
+        <div class="contact-box reveal zoom d2">
+          <h3>Write to us</h3>
+          <p>Tap the button to send us an email. We usually reply within a couple of days.</p>
+          <div class="btn-row"><a class="btn btn-primary" href="#" data-mail="kikukiadr|gmail.com">Write to us</a></div>
+          <p style="margin-top:1.6rem;font-size:.92rem;color:#d3f3f2">For a medical emergency, don't email us: call <a href="tel:108" style="color:#fff"><strong>108</strong></a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt" id="credits">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Photo credits</p>
+          <h2>Thank you, <em>photographers</em></h2>
+          <p class="lead">The photos on this site are representative images used under the <a href="https://unsplash.com/license">Unsplash License</a>. They are not photos of our stall. We'll add our own once the pilot begins.</p>
+        </div>
+        <ul class="ticks reveal" style="columns:2 260px">
+          <li>Anurag Jamwal: Indian market street, rickshaw puller</li>
+          <li>Vaibhav Gupta: man drinking water</li>
+          <li>Tahamie Farooqui: water cart with clay pots</li>
+          <li>Gowtham AGM: clay water pots</li>
+          <li>Devanshu Garg: resting under an umbrella</li>
+          <li>Hemang Patel: hazy street in Surat</li>
+          <li>Kartik Parasher: busy roundabout</li>
+          <li>Anderson Rian: glass of water</li>
+          <li>Anantha Krishnan: people together</li>
+          <li>Praveen Jangid: Surat street</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -124,7 +145,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Surat Heat Relief Initiative</span>
+        <span>© <span data-year></span> Surat Heat Relief Initiative · Representative photos from <a href="about.html#credits">Unsplash</a></span>
         <span>Run with permission from the SMC ward office and traffic police.</span>
       </div>
     </div>

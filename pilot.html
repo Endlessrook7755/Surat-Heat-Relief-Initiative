@@ -8,8 +8,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f3c42"/><circle cx="27" cy="12.5" r="5.5" fill="#e2702b"/><path d="M6 24 L20 15 L34 24 Z" fill="#3aa3a8"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fbf8f3"/><rect x="28" y="24" width="2.5" height="9" fill="#fbf8f3"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007f80"/><circle cx="27" cy="12.5" r="5.5" fill="#ffc93c"/><path d="M6 24 L20 15 L34 24 Z" fill="#ff6b5b"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fff"/><rect x="28" y="24" width="2.5" height="9" fill="#fff"/></svg>
         <span class="brand-text">Cool-Down Stalls<small>Surat Heat Relief</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -35,22 +36,23 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
+    <section class="photo-hero page-hero" style="--img:url('https://images.unsplash.com/photo-1786202173550-e7cf29f4a308?auto=format&fit=crop&w=2000&q=75')">
+      <div class="container reveal">
         <p class="eyebrow">The pilot</p>
         <h1>Ten days to <em>prove the idea</em></h1>
-        <p class="lead">We are starting small and doing it properly: one supervised stall, at one busy junction, for 10 days. If it works well, the results will show whether more stalls make sense.</p>
+        <p class="lead">We're starting small and doing it properly: one supervised stall, at one busy junction, for 10 days. If it works well, the results will show whether more stalls make sense.</p>
       </div>
+      <span class="photo-credit">Photo: Kartik Parasher / Unsplash</span>
     </section>
 
     <!-- Timeline -->
     <section>
-      <div class="container split">
-        <div>
+      <div class="container split top">
+        <div class="reveal from-left">
           <p class="eyebrow">Plan</p>
           <h2>From permission <em>to results</em></h2>
           <p>Every stage has a clear owner and a checklist, so the stall runs safely and the numbers we collect can be trusted.</p>
-          <div class="card" style="margin-top:2rem">
+          <div class="card t-sun" style="margin-top:2rem">
             <h3>Location &amp; dates</h3>
             <p><strong>Junction:</strong> [to be confirmed]<br>
                <strong>Dates:</strong> [to be confirmed], 10 days<br>
@@ -58,11 +60,11 @@
           </div>
         </div>
         <ol class="timeline">
-          <li><span class="dot">1</span><h3>Get permission</h3><p>Written approval from the SMC ward office and the traffic police for the stall's exact spot and hours.</p></li>
-          <li><span class="dot">2</span><h3>Prepare</h3><p>Buy the canopy, water containers, cups and sealed ORS. Print the sign and numbered tokens. Train volunteers on the rules and warning signs.</p></li>
-          <li><span class="dot">3</span><h3>Run for 10 days</h3><p>Set up the stall each day, run fair shade turns, sell water and ORS, and fill in the tally sheet every hour.</p></li>
-          <li><span class="dot">4</span><h3>Review each evening</h3><p>Count the tokens, cups and sachets, note any problems, and fix them before the next day.</p></li>
-          <li><span class="dot">5</span><h3>Share the results</h3><p>Add up the 10 days of data, publish it on the Impact page, and share what we learned with the ward office.</p></li>
+          <li class="reveal from-right d1"><span class="dot">1</span><h3>Get permission</h3><p>Written approval from the SMC ward office and the traffic police for the stall's exact spot and hours.</p></li>
+          <li class="reveal from-right d2"><span class="dot">2</span><h3>Prepare</h3><p>Buy the canopy, water containers, cups and sealed ORS. Print the sign and numbered tokens. Train volunteers on the rules and warning signs.</p></li>
+          <li class="reveal from-right d3"><span class="dot">3</span><h3>Run for 10 days</h3><p>Set up the stall each day, run fair shade turns, sell water and ORS, and fill in the tally sheet every hour.</p></li>
+          <li class="reveal from-right d4"><span class="dot">4</span><h3>Review each evening</h3><p>Count the tokens, cups and sachets, note any problems, and fix them before the next day.</p></li>
+          <li class="reveal from-right d4"><span class="dot">5</span><h3>Share the results</h3><p>Add up the 10 days of data, publish it on the Impact page, and share what we learned with the ward office.</p></li>
         </ol>
       </div>
     </section>
@@ -70,23 +72,23 @@
     <!-- Permissions & supervision -->
     <section class="section-alt">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Doing it properly</p>
+        <div class="section-head reveal">
+          <p class="eyebrow coral">Doing it properly</p>
           <h2>Permission, supervision <em>and privacy</em></h2>
         </div>
         <div class="grid grid-3">
-          <div class="card">
+          <div class="card t-aqua reveal d1">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg></div>
             <h3>Official permission</h3>
             <p>The stall runs only with permission from the <strong>SMC ward office</strong> and the <strong>traffic police</strong>. We follow the spot, size and hours they agree to.</p>
           </div>
-          <div class="card">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div>
+          <div class="card t-sun reveal d2">
+            <div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div>
             <h3>Adult supervision</h3>
             <p>An adult supervisor is on site whenever the stall is open. Volunteers work in pairs and take regular breaks in the shade.</p>
           </div>
-          <div class="card">
-            <div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <div class="card t-coral reveal d3">
+            <div class="icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
             <h3>Anonymous tracking</h3>
             <p>We count, but never identify. An hourly tally sheet records only numbers: tokens given out, cups of water and ORS sachets sold.</p>
           </div>
@@ -97,20 +99,24 @@
     <!-- What we record -->
     <section>
       <div class="container split">
-        <div>
-          <p class="eyebrow">What we record</p>
-          <h2>The tally sheet</h2>
+        <div class="reveal from-left">
+          <p class="eyebrow sun">What we record</p>
+          <h2>The <em>tally sheet</em></h2>
           <p>Every hour, a volunteer writes down a few simple numbers. Nothing on the sheet can identify a person.</p>
+          <table class="price-table" style="margin-top:1.5rem">
+            <thead><tr><th>We record</th><th>We never record</th></tr></thead>
+            <tbody>
+              <tr><td>Shade tokens given out</td><td>Names</td></tr>
+              <tr><td>Cups of water served</td><td>Phone numbers</td></tr>
+              <tr><td>ORS sachets sold</td><td>Photos of visitors</td></tr>
+              <tr><td>Times someone needed extra help</td><td>Vehicle numbers</td></tr>
+            </tbody>
+          </table>
         </div>
-        <table class="price-table">
-          <thead><tr><th>We record</th><th>We never record</th></tr></thead>
-          <tbody>
-            <tr><td>Shade tokens given out</td><td>Names</td></tr>
-            <tr><td>Cups of water served</td><td>Phone numbers</td></tr>
-            <tr><td>ORS sachets sold</td><td>Photos of visitors</td></tr>
-            <tr><td>Times someone needed extra help</td><td>Vehicle numbers</td></tr>
-          </tbody>
-        </table>
+        <figure class="framed reveal from-right">
+          <img src="https://images.unsplash.com/photo-1780504863174-fd71eeb9c6e3?auto=format&fit=crop&w=1000&q=75" alt="A man pulling a cycle rickshaw through a busy market street" loading="lazy">
+          <figcaption>Representative photo · Anurag Jamwal / Unsplash</figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -137,7 +143,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Surat Heat Relief Initiative</span>
+        <span>© <span data-year></span> Surat Heat Relief Initiative · Representative photos from <a href="about.html#credits">Unsplash</a></span>
         <span>Run with permission from the SMC ward office and traffic police.</span>
       </div>
     </div>

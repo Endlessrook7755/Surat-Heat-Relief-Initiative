@@ -8,8 +8,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f3c42"/><circle cx="27" cy="12.5" r="5.5" fill="#e2702b"/><path d="M6 24 L20 15 L34 24 Z" fill="#3aa3a8"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fbf8f3"/><rect x="28" y="24" width="2.5" height="9" fill="#fbf8f3"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007f80"/><circle cx="27" cy="12.5" r="5.5" fill="#ffc93c"/><path d="M6 24 L20 15 L34 24 Z" fill="#ff6b5b"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fff"/><rect x="28" y="24" width="2.5" height="9" fill="#fff"/></svg>
         <span class="brand-text">Cool-Down Stalls<small>Surat Heat Relief</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -35,34 +36,35 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
+    <section class="photo-hero page-hero" style="--img:url('https://images.unsplash.com/photo-1774682743331-e2b01a61e2b9?auto=format&fit=crop&w=2000&q=75')">
+      <div class="container reveal">
         <p class="eyebrow">Impact</p>
         <h1>What ten days <em>can do</em></h1>
-        <p class="lead">These numbers come from our anonymous hourly tally sheets. We'll fill them in once the pilot has run, and we'll only show real counts.</p>
+        <p class="lead">These numbers will come from our anonymous hourly tally sheets. We'll fill them in once the pilot has run, and we'll only show real counts.</p>
         <span class="badge">Pilot not yet started · results coming soon</span>
       </div>
+      <span class="photo-credit">Photo: Devanshu Garg / Unsplash</span>
     </section>
 
     <section>
       <div class="container">
         <div class="grid grid-4">
-          <div class="stat">
+          <div class="stat reveal d1">
             <div class="stat-label">Shade turns</div>
             <div class="stat-value">—</div>
             <p class="stat-note">Tokens handed out over 10 days</p>
           </div>
-          <div class="stat">
+          <div class="stat reveal d2">
             <div class="stat-label">Cups of water</div>
             <div class="stat-value">—</div>
             <p class="stat-note">Served at Rs 2 each</p>
           </div>
-          <div class="stat">
+          <div class="stat reveal d3">
             <div class="stat-label">ORS sachets</div>
             <div class="stat-value">—</div>
             <p class="stat-note">Sold at Rs 5 each</p>
           </div>
-          <div class="stat">
+          <div class="stat reveal d4">
             <div class="stat-label">Extra help</div>
             <div class="stat-value">—</div>
             <p class="stat-note">Times a volunteer helped someone feeling unwell</p>
@@ -73,7 +75,11 @@
 
     <section class="section-alt">
       <div class="container split">
-        <div>
+        <figure class="framed aqua reveal from-left">
+          <img src="https://images.unsplash.com/photo-1548780607-46c78f38182d?auto=format&fit=crop&w=1000&q=75" alt="A hand holding a glass of drinking water" loading="lazy">
+          <figcaption>Representative photo · Anderson Rian / Unsplash</figcaption>
+        </figure>
+        <div class="reveal from-right">
           <p class="eyebrow">What we'll learn</p>
           <h2>Questions the pilot <em>will answer</em></h2>
           <ul class="ticks">
@@ -83,11 +89,10 @@
             <li>Do the small charges for water and ORS cover their cost?</li>
             <li>Would more stalls across Surat be worth it?</li>
           </ul>
-        </div>
-        <div class="card">
-          <h3>Day-by-day results</h3>
-          <p>After the pilot, this space will show a simple day-by-day table of tokens, water and ORS, along with what we changed along the way.</p>
-          <p class="form-note">All figures are counts only. No personal information is ever collected.</p>
+          <div class="card t-sun" style="margin-top:1.5rem">
+            <h3>Day-by-day results</h3>
+            <p>After the pilot, this page will show a simple day-by-day table of tokens, water and ORS, along with what we changed along the way. All figures are counts only; no personal information is ever collected.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -115,7 +120,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Surat Heat Relief Initiative</span>
+        <span>© <span data-year></span> Surat Heat Relief Initiative · Representative photos from <a href="about.html#credits">Unsplash</a></span>
         <span>Run with permission from the SMC ward office and traffic police.</span>
       </div>
     </div>

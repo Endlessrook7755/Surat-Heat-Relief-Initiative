@@ -8,8 +8,9 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +18,7 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f3c42"/><circle cx="27" cy="12.5" r="5.5" fill="#e2702b"/><path d="M6 24 L20 15 L34 24 Z" fill="#3aa3a8"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fbf8f3"/><rect x="28" y="24" width="2.5" height="9" fill="#fbf8f3"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#007f80"/><circle cx="27" cy="12.5" r="5.5" fill="#ffc93c"/><path d="M6 24 L20 15 L34 24 Z" fill="#ff6b5b"/><rect x="9.5" y="24" width="2.5" height="9" fill="#fff"/><rect x="28" y="24" width="2.5" height="9" fill="#fff"/></svg>
         <span class="brand-text">Cool-Down Stalls<small>Surat Heat Relief</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -35,18 +36,31 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="container">
+    <section class="photo-hero page-hero" style="--img:url('https://images.unsplash.com/photo-1667822931337-337a13788403?auto=format&fit=crop&w=2000&q=75')">
+      <div class="container reveal">
         <p class="eyebrow">Safety</p>
         <h1>Know the signs, <em>act early</em></h1>
         <p class="lead">Heat illness can get serious quickly. Here is how our stall keeps people safe, and how anyone can spot trouble and help.</p>
       </div>
+      <span class="photo-credit">Photo: Hemang Patel / Unsplash</span>
+    </section>
+
+    <!-- Live weather -->
+    <section>
+      <div class="container split">
+        <div class="reveal from-left">
+          <p class="eyebrow sun">Today's heat level</p>
+          <h2>How hot is Surat <em>right now?</em></h2>
+          <p>This card shows the live temperature in Surat and how hot it actually <strong>feels</strong>, which includes humidity. The heat level and tip change with the weather, so check it before heading out on a summer afternoon.</p>
+        </div>
+        <div class="weather reveal from-right" data-weather aria-live="polite"></div>
+      </div>
     </section>
 
     <!-- Emergency first -->
-    <section>
-      <div class="container split">
-        <div class="callout alert">
+    <section class="section-alt">
+      <div class="container split top">
+        <div class="callout alert reveal from-left">
           <h3>Heat stroke is an emergency</h3>
           <p>Call <strong>108</strong> straight away if someone in the heat:</p>
           <ul class="ticks warn">
@@ -56,9 +70,9 @@
             <li>has a very high body temperature</li>
           </ul>
           <p><strong>While you wait:</strong> move them into shade, loosen tight clothing and cool them with wet cloths and fanning. Do not give drinks to someone who is not fully awake.</p>
-          <a class="btn btn-primary" href="tel:108" style="background:#c0392b">Call 108</a>
+          <a class="btn btn-primary" href="tel:108">Call 108</a>
         </div>
-        <div class="callout">
+        <div class="callout reveal from-right d1">
           <h3>Heat exhaustion: a warning sign</h3>
           <p>It often comes before heat stroke. Watch for:</p>
           <ul class="ticks">
@@ -73,33 +87,36 @@
     </section>
 
     <!-- Stall safety rules -->
-    <section class="section-alt">
+    <section>
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="eyebrow">How we keep the stall safe</p>
           <h2>Our <em>safety rules</em></h2>
         </div>
         <div class="grid grid-3">
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Always supervised</h3><p>A responsible adult supervisor and trained volunteers are present whenever the stall is open.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>Clean water only</h3><p>Water comes from a safe, covered source and is served in fresh cups. Containers are cleaned every day.</p></div>
-          <div class="card"><div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h12"/><path d="M12 11v6M9 14h6"/></svg></div><h3>Sealed ORS</h3><p>We only hand out sealed, in-date ORS sachets. We do not mix or give out medicines.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></div><h3>Clear of traffic</h3><p>The stall and queue stay on the footpath, away from moving vehicles, as agreed with the traffic police.</p></div>
-          <div class="card"><div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Emergency ready</h3><p>Volunteers know the warning signs and call 108 without delay. A first-aid kit is kept at the stall.</p></div>
-          <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Privacy respected</h3><p>We never take names, phone numbers or photos of visitors. We only count tokens and items.</p></div>
+          <div class="card t-aqua reveal d1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Always supervised</h3><p>A responsible adult supervisor and trained volunteers are present whenever the stall is open.</p></div>
+          <div class="card t-aqua reveal d2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>Clean water only</h3><p>Water comes from a safe, covered source and is served in fresh cups. Containers are cleaned every day.</p></div>
+          <div class="card t-coral reveal d3"><div class="icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h12"/><path d="M12 11v6M9 14h6"/></svg></div><h3>Sealed ORS</h3><p>We only hand out sealed, in-date ORS sachets. We do not mix or give out medicines.</p></div>
+          <div class="card t-sun reveal d1"><div class="icon sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg></div><h3>Clear of traffic</h3><p>The stall and queue stay on the footpath, away from moving vehicles, as agreed with the traffic police.</p></div>
+          <div class="card t-coral reveal d2"><div class="icon coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Emergency ready</h3><p>Volunteers know the warning signs and call 108 without delay. A first-aid kit is kept at the stall.</p></div>
+          <div class="card t-aqua reveal d3"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Privacy respected</h3><p>We never take names, phone numbers or photos of visitors. We only count tokens and items.</p></div>
         </div>
       </div>
     </section>
 
     <!-- The sign -->
-    <section>
+    <section class="section-alt">
       <div class="container split">
-        <div>
-          <p class="eyebrow">Our heat-safety sign</p>
+        <div class="reveal from-left">
+          <p class="eyebrow sun">Our heat-safety sign</p>
           <h2>Five tips, <em>three languages</em></h2>
           <p>The sign at the stall shows these tips in Gujarati, Hindi and English, so most people passing by can read them in their own language. A native speaker checks every translation before it is printed.</p>
-          <p>Here is the English version.</p>
+          <figure class="framed coral" style="margin-top:2rem">
+            <img src="https://images.unsplash.com/photo-1769802447402-658635d4ebec?auto=format&fit=crop&w=1000&q=75" alt="A man drinking water from a bottle beside a cycle rickshaw" loading="lazy">
+            <figcaption>Representative photo · Vaibhav Gupta / Unsplash</figcaption>
+          </figure>
         </div>
-        <div class="sign-mock">
+        <div class="sign-mock reveal zoom d2">
           <h3>Stay safe in the heat</h3>
           <ol>
             <li>Drink water often, even if you are not thirsty.</li>
@@ -136,7 +153,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year></span> Surat Heat Relief Initiative</span>
+        <span>© <span data-year></span> Surat Heat Relief Initiative · Representative photos from <a href="about.html#credits">Unsplash</a></span>
         <span>Run with permission from the SMC ward office and traffic police.</span>
       </div>
     </div>
