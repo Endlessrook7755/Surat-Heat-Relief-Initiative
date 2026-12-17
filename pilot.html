@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -69,8 +70,23 @@
       </div>
     </section>
 
-    <!-- Permissions & supervision -->
+    <!-- Junction map -->
     <section class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow coral">Where heat hits hardest</p>
+          <h2>Busy traffic junctions <em>in Surat</em></h2>
+          <p class="lead">These are some of Surat's busiest junctions, where riders, vendors and pedestrians spend long hours in the sun. Tap a junction to find it on the map. The pilot's exact spot will be confirmed with the SMC ward office and traffic police.</p>
+        </div>
+        <div class="map-wrap">
+          <div id="junction-map" class="reveal zoom" role="region" aria-label="Map of busy traffic junctions in Surat"></div>
+          <ul class="junction-list reveal from-right" data-junctions></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Permissions & supervision -->
+    <section>
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow coral">Doing it properly</p>
@@ -149,6 +165,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="js/main.js"></script>
 </body>
 </html>
