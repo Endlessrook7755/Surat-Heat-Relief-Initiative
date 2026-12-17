@@ -1,6 +1,6 @@
 # Surat Heat Relief Initiative
 
-Website for **Surat Summer Cool-Down Stalls**, a Community Leadership Project offering free shade, safe drinking water (Rs 2/cup) and sealed ORS sachets (Rs 5) at a busy Surat junction during a 10-day supervised pilot.
+Website for **Surat Summer Cool-Down Stalls**, a Community Leadership Project offering free shade, safe drinking water (₹2/cup) and sealed ORS sachets (₹5) at a busy Surat junction during a 10-day supervised pilot.
 
 ## Pages
 | File | Page |
