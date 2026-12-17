@@ -3,6 +3,9 @@
    1. Mobile menu button
    2. Footer year
    3. Animated "fair shade turn" demo (How It Works page)
+   4. Live Surat temperature card
+   5. Scroll-reveal animations + counting numbers
+   6. "Write to us" email button
    ========================================================= */
 
 // ---------- 1. Mobile menu ----------
@@ -126,3 +129,124 @@ if (demo) {
   show(0);
   setPlaying(playing);
 }
+
+// ---------- 4. Live Surat temperature ----------
+// Free weather data from Open-Meteo (no key needed). Surat: 21.17 N, 72.83 E.
+const WEATHER_URL =
+  "https://api.open-meteo.com/v1/forecast?latitude=21.17&longitude=72.83" +
+  "&current=temperature_2m,apparent_temperature,relative_humidity_2m" +
+  "&daily=temperature_2m_max&timezone=Asia%2FKolkata&forecast_days=1";
+
+// Heat levels, based on the "feels like" temperature in °C
+const HEAT_LEVELS = [
+  { max: 27, name: "Comfortable", tip: "A good day to be out. Still carry water and drink regularly." },
+  { max: 32, name: "Caution", tip: "Long hours in the sun can tire you. Drink water often and take short shade breaks." },
+  { max: 41, name: "Extreme caution", tip: "Heat cramps and exhaustion are possible. Rest in shade, drink water and use ORS if sweating a lot." },
+  { max: 54, name: "Danger", tip: "Heat exhaustion is likely and heat stroke is possible. Avoid the sun from 12 to 4 pm and rest often." },
+  { max: Infinity, name: "Extreme danger", tip: "Heat stroke is highly likely. Stay in shade, drink water and call 108 if anyone feels confused or faint." },
+];
+
+function renderWeatherShell(el) {
+  el.innerHTML = `
+    <div class="weather-top">
+      <span class="weather-place">Surat right now</span>
+      <span class="weather-live">Live</span>
+    </div>
+    <div class="weather-main">
+      <div class="weather-temp" data-w="temp">--<sup>°C</sup></div>
+      <div class="weather-feels" data-w="feels">Loading today's weather…</div>
+    </div>
+    <div class="weather-side">
+      <span class="weather-level" data-w="level" data-level="0">Checking heat level</span>
+      <p class="weather-tip" data-w="tip"></p>
+      <div class="weather-meter" aria-hidden="true"><i data-w="meter"></i></div>
+      <div class="weather-foot" data-w="foot">Weather data: Open-Meteo</div>
+    </div>`;
+}
+
+async function loadWeather(cards) {
+  cards.forEach(renderWeatherShell);
+  try {
+    const res = await fetch(WEATHER_URL);
+    if (!res.ok) throw new Error("Weather request failed");
+    const data = await res.json();
+    const t = Math.round(data.current.temperature_2m);
+    const feels = Math.round(data.current.apparent_temperature);
+    const hum = Math.round(data.current.relative_humidity_2m);
+    const high = Math.round(data.daily.temperature_2m_max[0]);
+    const idx = HEAT_LEVELS.findIndex((l) => feels < l.max);
+    const level = HEAT_LEVELS[idx];
+    // place the marker on the meter: 20°C = left edge, 55°C = right edge
+    const pos = Math.min(Math.max((feels - 20) / 35, 0), 1) * 100;
+    const time = new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+
+    cards.forEach((el) => {
+      const q = (k) => el.querySelector(`[data-w="${k}"]`);
+      q("temp").innerHTML = `${t}<sup>°C</sup>`;
+      q("feels").textContent = `Feels like ${feels}°C · Humidity ${hum}% · Today's high ${high}°C`;
+      q("level").textContent = level.name;
+      q("level").dataset.level = String(idx);
+      q("tip").textContent = level.tip;
+      q("foot").textContent = `Updated ${time} · Weather data: Open-Meteo`;
+      requestAnimationFrame(() => (q("meter").style.left = `${pos}%`));
+    });
+  } catch (err) {
+    cards.forEach((el) => {
+      el.querySelector('[data-w="feels"]').textContent = "Live weather is unavailable right now.";
+      el.querySelector('[data-w="level"]').textContent = "Stay heat-safe";
+      el.querySelector('[data-w="tip"]').textContent =
+        "In summer, drink water often, rest in shade from 12 to 4 pm, and call 108 if someone feels confused or faint.";
+      el.querySelector(".weather-live").remove();
+    });
+  }
+}
+
+const weatherCards = [...document.querySelectorAll("[data-weather]")];
+if (weatherCards.length) loadWeather(weatherCards);
+
+// ---------- 5. Scroll-reveal animations + counting numbers ----------
+const revealEls = document.querySelectorAll(".reveal");
+const countEls = document.querySelectorAll("[data-count]");
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  const prefix = el.dataset.prefix || "";
+  const suffix = el.dataset.suffix || "";
+  if (prefersReduced) { el.textContent = prefix + target + suffix; return; }
+  const start = performance.now();
+  const dur = 1400;
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("visible");
+      if (e.target.dataset.count) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach((el) => io.observe(el));
+  countEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
+}
+
+// ---------- 6. "Write to us" email button ----------
+// The address is put together only when someone clicks,
+// so it never appears as plain text on the page (harder for spam bots).
+document.querySelectorAll("[data-mail]").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const [user, domain] = btn.dataset.mail.split("|");
+    const subject = encodeURIComponent("Surat Cool-Down Stalls");
+    window.location.href = `mailto:${user}@${domain}?subject=${subject}`;
+  });
+});
