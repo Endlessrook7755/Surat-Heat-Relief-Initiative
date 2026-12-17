@@ -6,6 +6,7 @@
    4. Live Surat temperature card
    5. Scroll-reveal animations + counting numbers
    6. "Write to us" email button
+   7. Junction map (The Pilot page)
    ========================================================= */
 
 // ---------- 1. Mobile menu ----------
@@ -213,13 +214,14 @@ function countUp(el) {
   const target = Number(el.dataset.count);
   const prefix = el.dataset.prefix || "";
   const suffix = el.dataset.suffix || "";
-  if (prefersReduced) { el.textContent = prefix + target + suffix; return; }
+  const fmt = (n) => n.toLocaleString("en-IN"); // adds commas, e.g. 48,000
+  if (prefersReduced) { el.textContent = prefix + fmt(target) + suffix; return; }
   const start = performance.now();
   const dur = 1400;
   (function step(now) {
     const p = Math.min((now - start) / dur, 1);
     const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = prefix + Math.round(target * eased) + suffix;
+    el.textContent = prefix + fmt(Math.round(target * eased)) + suffix;
     if (p < 1) requestAnimationFrame(step);
   })(start);
 }
@@ -250,3 +252,56 @@ document.querySelectorAll("[data-mail]").forEach((btn) => {
     window.location.href = `mailto:${user}@${domain}?subject=${subject}`;
   });
 });
+
+// ---------- 7. Junction map (The Pilot page) ----------
+// Uses Leaflet + OpenStreetMap (both free). Locations are approximate.
+const JUNCTIONS = [
+  { name: "Majura Gate", area: "Central Surat", lat: 21.18096, lng: 72.81839 },
+  { name: "Athwa Gate", area: "Athwa", lat: 21.18573, lng: 72.81075 },
+  { name: "Chowk Bazar", area: "Old city", lat: 21.19572, lng: 72.81919 },
+  { name: "Delhi Gate", area: "Salabatpura", lat: 21.20297, lng: 72.83876 },
+  { name: "Udhna Darwaja", area: "Udhna Main Road", lat: 21.18009, lng: 72.8336 },
+  { name: "Udhna Station", area: "Udhna", lat: 21.17042, lng: 72.85099 },
+  { name: "Bhatar Char Rasta", area: "Bhatar", lat: 21.16401, lng: 72.81608 },
+  { name: "Hirabaug", area: "Varachha", lat: 21.21564, lng: 72.86087 },
+  { name: "Sarthana Jakatnaka", area: "Sarthana", lat: 21.23013, lng: 72.90081 },
+];
+
+const mapEl = document.getElementById("junction-map");
+const listEl = document.querySelector("[data-junctions]");
+if (mapEl && listEl && window.L) {
+  const map = L.map(mapEl, { scrollWheelZoom: false }).setView([21.195, 72.845], 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  const markers = JUNCTIONS.map((j, i) => {
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="map-pin"><b>${i + 1}</b></div>`,
+      iconSize: [30, 30],
+      iconAnchor: [15, 30],
+      popupAnchor: [0, -28],
+    });
+    return L.marker([j.lat, j.lng], { icon, title: j.name })
+      .addTo(map)
+      .bindPopup(`<strong>${j.name}</strong><br>${j.area}, Surat`);
+  });
+
+  JUNCTIONS.forEach((j, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button"><span class="num">${i + 1}</span><span>${j.name}<small>${j.area}</small></span></button>`;
+    li.querySelector("button").addEventListener("click", () => {
+      listEl.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+      li.querySelector("button").classList.add("active");
+      map.flyTo([j.lat, j.lng], 15, { duration: 1.2 });
+      markers[i].openPopup();
+      if (window.innerWidth < 880) mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    listEl.appendChild(li);
+  });
+
+  // the map is inside an animated section, so re-measure once it's shown
+  setTimeout(() => map.invalidateSize(), 900);
+}
