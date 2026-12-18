@@ -1,7 +1,7 @@
 /* =========================================================
    Surat Summer Cool-Down Stalls — shared styles
    Theme: "Fresh & bright" — white, aqua, sun yellow, coral
-   Fonts: Cormorant Garamond (headings) + Inter (body)
+   Fonts: Plus Jakarta Sans (headings) + Inter (body)
    ========================================================= */
 
 /* ---------- 1. Design tokens (change colours here) ---------- */
@@ -20,7 +20,7 @@
   --bg: #ffffff;
   --bg-alt: #f5fbfb;
 
-  --font-head: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-head: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --radius: 20px;
@@ -635,3 +635,62 @@ figure { margin: 0; }
 .founder-photo .initials { font-family: var(--font-head); font-size: 3.4rem; font-weight: 700; color: #fff; line-height: 1; text-align: center; }
 .founder-photo .initials small { display: block; font-family: var(--font-body); font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .85; margin-top: .4rem; }
 .note { margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
+
+/* =========================================================
+   13. Warm "heat" layer + modern headings (theme update)
+   Orange and yellow stand for the summer heat; aqua stays as the "cool" colour.
+   ========================================================= */
+:root {
+  --heat: #ff7a1a;        /* warm orange */
+  --heat-deep: #d9480f;   /* darker orange, readable on white */
+  --heat-soft: #fff0e3;   /* pale orange backgrounds */
+  --heat-grad: linear-gradient(90deg, #ff4e3a 0%, #ff7a1a 45%, #ffc93c 100%); /* sunset */
+}
+
+/* Modern headings: bold, tight sans-serif */
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.015em; }
+.brand-text { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+
+/* Highlighted words in headings glow like the sun */
+h1 em, h2 em {
+  font-style: normal; color: var(--heat-deep);
+  background: linear-gradient(90deg, #e8420f, #f08c00);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.photo-hero h1 em, .photo-hero h2 em, .section-aqua h2 em {
+  background: linear-gradient(90deg, #ff9a3c, #ffd43b);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* Heat stripe under the top bar and above the footer */
+.topbar { border-bottom: 3px solid transparent; border-image: var(--heat-grad) 1; }
+.site-footer { border-top: 4px solid transparent; border-image: var(--heat-grad) 1; }
+
+/* Warm sunlight glow on photo heroes */
+.photo-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 80% at 100% 0%, rgba(255, 122, 26, .38), transparent 70%);
+}
+.photo-hero > .container, .photo-hero .photo-credit { z-index: 1; }
+
+/* Main buttons: sunset gradient */
+.btn-primary { background: linear-gradient(135deg, #ff7a1a, #ff4e3a); box-shadow: 0 10px 24px rgba(255, 98, 40, .35); }
+.btn-primary:hover { background: linear-gradient(135deg, #e8590c, #d4402f); }
+
+/* Warm numbers */
+.big-stat strong, .pilot-strip strong { color: #ffb347; }
+.budget-summary strong { color: var(--heat-deep); }
+.budget tfoot td { background: var(--heat-soft); }
+.weather-temp { color: var(--heat-deep); }
+.roadmap li.now { border-color: var(--heat); box-shadow: 0 0 0 6px var(--heat-soft), var(--shadow); }
+.roadmap li.now .when { background: var(--heat); }
+.eyebrow.sun { background: var(--heat-soft); color: #b34700; }
+
+/* Big numbers stay readable in the new font */
+.weather-temp, .pilot-strip strong, .big-stat strong, .budget-summary strong { letter-spacing: -.03em; }
+/* Warm off-white background (instead of pure white) */
+:root { --bg: #fdf9f3; --bg-alt: #f7efe4; --line: #ece3d6; }
+.site-header { background: rgba(253, 249, 243, .92); }
