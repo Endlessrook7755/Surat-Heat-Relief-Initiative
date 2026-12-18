@@ -244,7 +244,7 @@ if ("IntersectionObserver" in window) {
 // ---------- 6. "Write to us" email button ----------
 // The address is put together only when someone clicks,
 // so it never appears as plain text on the page (harder for spam bots).
-document.querySelectorAll("[data-mail]").forEach((btn) => {
+document.querySelectorAll("a[data-mail], button[data-mail]").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     const [user, domain] = btn.dataset.mail.split("|");
@@ -304,4 +304,50 @@ if (mapEl && listEl && window.L) {
 
   // the map is inside an animated section, so re-measure once it's shown
   setTimeout(() => map.invalidateSize(), 900);
+}
+
+// ---------- 8. Volunteer sign-up form ----------
+// The site has no server, so the form checks the answers, then opens the
+// visitor's email app with everything filled in, ready to send to the team.
+const vForm = document.querySelector("[data-volunteer-form]");
+if (vForm) {
+  const status = vForm.querySelector(".form-status");
+  const say = (msg, ok) => { status.textContent = msg; status.className = "form-status " + (ok ? "ok" : "err"); };
+
+  vForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (vForm.querySelector('[name="_honey"]').value) return; // spam bot
+
+    const val = (id) => vForm.querySelector("#" + id).value.trim();
+    const picked = (group) => [...vForm.querySelectorAll(`[data-group="${group}"] input:checked`)].map((i) => i.value);
+    const name = val("v-name"), age = parseInt(val("v-age"), 10), phone = val("v-phone");
+    const shifts = picked("Shift");
+
+    if (!name) return say("Please enter your name.");
+    if (!age || age < 13) return say("Volunteers need to be 13 or older.");
+    if (phone.replace(/\D/g, "").length < 10) return say("Please enter a 10-digit phone number.");
+    if (!shifts.length) return say("Please choose at least one shift.");
+    if (age < 18 && !vForm.querySelector("#v-parent").checked) return say("If you're under 18, please confirm your parent or guardian agrees.");
+    if (!vForm.querySelector("#v-rules").checked) return say("Please agree to follow the safety rules.");
+
+    const lines = [
+      "VOLUNTEER SIGN-UP",
+      "",
+      "Name: " + name,
+      "Age: " + age,
+      "School / workplace: " + (val("v-school") || "-"),
+      "Class: " + (val("v-class") || "-"),
+      "Phone: " + phone,
+      "Email: " + (val("v-email") || "-"),
+      "Shifts: " + shifts.join(", "),
+      "Roles: " + (picked("Roles").join(", ") || "Any"),
+      "Notes: " + (val("v-notes") || "-"),
+      "Parent/guardian agrees: " + (age < 18 ? "Yes" : "Not needed (18+)"),
+      "Agrees to safety rules: Yes",
+    ];
+    const [user, domain] = vForm.dataset.mail.split("|");
+    const subject = encodeURIComponent("Volunteer sign-up: " + name);
+    window.location.href = `mailto:${user}@${domain}?subject=${subject}&body=${encodeURIComponent(lines.join("\n"))}`;
+    say("Thank you, " + name.split(" ")[0] + "! Your email app should open with your sign-up filled in. Just press Send.", true);
+  });
 }
