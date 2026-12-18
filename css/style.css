@@ -694,3 +694,4 @@ h1 em, h2 em {
 /* Warm off-white background (instead of pure white) */
 :root { --bg: #fdf9f3; --bg-alt: #f7efe4; --line: #ece3d6; }
 .site-header { background: rgba(253, 249, 243, .92); }
+.brand-city { color: var(--heat-deep); }  /* "Surat" highlighted in the logo */
