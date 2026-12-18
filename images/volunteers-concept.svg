@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+  <title id="t">Concept illustration of volunteers at work</title>
+  <desc id="d">Three volunteers in aqua T-shirts under the stall canopy. One hands a numbered token to a delivery rider, one pours water from a clay pot into a cup for an elderly woman, and one records numbers on a tally sheet.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f7f6"/><stop offset="1" stop-color="#fff5d6"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <!-- canopy edge -->
+  <rect x="0" y="0" width="1200" height="70" fill="#00b3b3"/>
+  <rect x="0" y="66" width="1200" height="30" fill="#ff6b5b"/>
+  <path d="M0 96 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 q30 24 60 0 z" fill="#ff6b5b"/>
+  <!-- floor -->
+  <rect x="0" y="560" width="1200" height="140" fill="#e9e1d4"/>
+  <ellipse cx="600" cy="600" rx="560" ry="30" fill="#007f80" opacity=".08"/>
+
+  <!-- ===== Scene 1: token handover ===== -->
+  <!-- rider -->
+  <g>
+    <rect x="70" y="250" width="86" height="80" rx="10" fill="#ffc93c"/>
+    <text x="113" y="296" font-family="Arial" font-size="14" font-weight="700" text-anchor="middle" fill="#15303a">DELIVERY</text>
+    <circle cx="170" cy="230" r="34" fill="#15303a"/>
+    <rect x="146" y="222" width="44" height="14" rx="6" fill="#7fd3ff"/>
+    <circle cx="176" cy="252" r="22" fill="#6b4128"/>
+    <path d="M128 280 q44 -22 88 0 l12 170 h-112 z" fill="#ff6b5b"/>
+    <path d="M128 450 h100 l-6 112 h-26 l-8 -80 h-20 l-8 80 h-26 z" fill="#2f4a56"/>
+    <path d="M210 310 l58 36" stroke="#6b4128" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <!-- token -->
+  <circle cx="288" cy="352" r="22" fill="#fff" stroke="#ffc93c" stroke-width="6"/>
+  <text x="288" y="359" font-family="Arial" font-size="18" font-weight="700" text-anchor="middle" fill="#15303a">12</text>
+  <!-- volunteer 1 -->
+  <g>
+    <circle cx="380" cy="240" r="30" fill="#8a5a3c"/>
+    <path d="M350 226 q30 -36 60 0 l14 -2 v10 h-74 z" fill="#ff6b5b"/>
+    <path d="M336 282 q44 -22 88 0 l10 170 h-108 z" fill="#00b3b3"/>
+    <rect x="356" y="300" width="48" height="20" rx="4" fill="#fff"/>
+    <text x="380" y="314" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle" fill="#007f80">VOLUNTEER</text>
+    <path d="M344 310 l-38 40" stroke="#8a5a3c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M336 452 h96 l-6 110 h-26 l-8 -80 h-16 l-8 80 h-26 z" fill="#15303a"/>
+  </g>
+  <!-- token tray -->
+  <rect x="420" y="400" width="80" height="16" rx="4" fill="#15303a"/>
+  <g fill="#fff" stroke="#ffc93c" stroke-width="3"><circle cx="438" cy="392" r="9"/><circle cx="460" cy="392" r="9"/><circle cx="482" cy="392" r="9"/></g>
+
+  <!-- ===== Scene 2: water for elderly woman ===== -->
+  <!-- table -->
+  <rect x="540" y="400" width="200" height="16" rx="5" fill="#15303a"/>
+  <rect x="556" y="416" width="12" height="146" fill="#15303a"/><rect x="712" y="416" width="12" height="146" fill="#15303a"/>
+  <!-- matka on stand -->
+  <ellipse cx="600" cy="352" rx="42" ry="46" fill="#c1502e"/>
+  <rect x="582" y="298" width="36" height="14" rx="4" fill="#8f3a1f"/>
+  <path d="M560 346 q40 14 80 0" stroke="#f1b08c" stroke-width="4" fill="none"/>
+  <rect x="636" y="366" width="18" height="8" rx="2" fill="#8a9a9e"/>
+  <!-- water stream into cup -->
+  <path d="M652 374 q6 10 4 22" stroke="#7fd3ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M644 396 h26 l-4 24 h-18 z" fill="#fff" stroke="#00b3b3" stroke-width="3"/>
+  <!-- volunteer 2 -->
+  <g>
+    <circle cx="700" cy="232" r="30" fill="#6b4128"/>
+    <path d="M672 224 q28 -42 56 0 v34 h-56 z" fill="#1f2a2e"/>
+    <path d="M656 276 q44 -22 88 0 l10 126 h-108 z" fill="#00b3b3"/>
+    <rect x="676" y="294" width="48" height="20" rx="4" fill="#fff"/>
+    <text x="700" y="308" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle" fill="#007f80">VOLUNTEER</text>
+    <path d="M666 300 l-20 64" stroke="#6b4128" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <!-- elderly woman -->
+  <g>
+    <circle cx="800" cy="262" r="28" fill="#8a5a3c"/>
+    <path d="M772 256 q28 -40 56 0 l4 40 q-32 -16 -64 0 z" fill="#e8e8e8"/>
+    <path d="M760 300 q40 -20 80 0 l16 170 h-112 z" fill="#ffc93c"/>
+    <path d="M760 300 q-10 60 0 170" stroke="#ff6b5b" stroke-width="18" fill="none"/>
+    <path d="M748 470 h108 l4 92 h-116 z" fill="#ff6b5b"/>
+    <path d="M770 340 l-60 50" stroke="#8a5a3c" stroke-width="15" stroke-linecap="round"/>
+    <!-- walking stick -->
+    <path d="M860 360 l14 202" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== Scene 3: tally sheet ===== -->
+  <g>
+    <circle cx="1040" cy="236" r="30" fill="#5e3a24"/>
+    <path d="M1010 222 q30 -36 60 0 l14 -2 v10 h-74 z" fill="#ffc93c"/>
+    <path d="M996 278 q44 -22 88 0 l10 174 h-108 z" fill="#00b3b3"/>
+    <rect x="1016" y="296" width="48" height="20" rx="4" fill="#fff"/>
+    <text x="1040" y="310" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle" fill="#007f80">VOLUNTEER</text>
+    <path d="M996 452 h96 l-6 110 h-26 l-8 -80 h-16 l-8 80 h-26 z" fill="#15303a"/>
+    <!-- clipboard -->
+    <rect x="930" y="300" width="96" height="124" rx="8" fill="#8a6a4a"/>
+    <rect x="940" y="314" width="76" height="102" rx="4" fill="#fff"/>
+    <rect x="962" y="294" width="32" height="14" rx="4" fill="#15303a"/>
+    <text x="978" y="334" font-family="Arial" font-size="10" font-weight="700" text-anchor="middle" fill="#15303a">TALLY · 2 PM</text>
+    <g stroke="#15303a" stroke-width="2.5" stroke-linecap="round">
+      <line x1="950" y1="350" x2="950" y2="366"/><line x1="958" y1="350" x2="958" y2="366"/><line x1="966" y1="350" x2="966" y2="366"/><line x1="974" y1="350" x2="974" y2="366"/><line x1="946" y1="364" x2="978" y2="352"/>
+      <line x1="986" y1="350" x2="986" y2="366"/><line x1="994" y1="350" x2="994" y2="366"/>
+      <line x1="950" y1="382" x2="950" y2="398"/><line x1="958" y1="382" x2="958" y2="398"/><line x1="966" y1="382" x2="966" y2="398"/>
+    </g>
+    <path d="M1004 330 l-24 40" stroke="#5e3a24" stroke-width="15" stroke-linecap="round"/>
+    <path d="M1076 320 l-30 70" stroke="#5e3a24" stroke-width="15" stroke-linecap="round"/>
+    <path d="M1044 392 l-18 -8" stroke="#15303a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="Arial" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="160" y="610" width="230" height="36" rx="18" fill="#fff"/><text x="275" y="634" fill="#15303a">1 · Hand out tokens</text>
+    <rect x="530" y="610" width="270" height="36" rx="18" fill="#fff"/><text x="665" y="634" fill="#15303a">2 · Serve water &amp; ORS</text>
+    <rect x="900" y="610" width="250" height="36" rx="18" fill="#fff"/><text x="1025" y="634" fill="#15303a">3 · Keep the tally</text>
+  </g>
+  <rect x="24" y="120" width="250" height="40" rx="20" fill="#15303a" opacity=".85"/>
+  <text x="149" y="146" font-family="Arial" font-size="15" font-weight="700" text-anchor="middle" fill="#fff" letter-spacing="1">CONCEPT ILLUSTRATION</text>
+</svg>
